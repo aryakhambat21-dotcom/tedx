@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #080808;
+  --color-obsidian-soft: #100C0D;
+  --color-burgundy: #8E1727;
+  --color-crimson: #C51E27;
+  --color-ember: #D65B35;
+  --color-parchment: #E8E1DC;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #080808;
+  --accent-burgundy: #8E1727;
+  --accent-crimson: #C51E27;
+  --accent-ember: #D65B35;
+  --ink-warm: #E8E1DC;
+  --border-subtle: rgba(232, 225, 220, 0.11);
+}
+
+html {
+  background-color: var(--bg-obsidian);
+  color: var(--ink-warm);
+  font-family: var(--font-sans);
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--ink-warm);
+  overflow-x: clip;
+  margin: 0;
+  min-height: 100svh;
+}
+
+/* Subtle matte darkroom film grain overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+/* Soft elliptical mask so the obsidian sculpture melts seamlessly into #080808 */
+.sculpture-mask {
+  -webkit-mask-image: radial-gradient(ellipse 56% 58% at 50% 50%, #000 34%, rgba(0, 0, 0, 0.72) 60%, rgba(0, 0, 0, 0) 92%);
+  mask-image: radial-gradient(ellipse 56% 58% at 50% 50%, #000 34%, rgba(0, 0, 0, 0.72) 60%, rgba(0, 0, 0, 0) 92%);
+}
+
+@media (max-width: 768px) {
+  .sculpture-mask {
+    -webkit-mask-image: radial-gradient(ellipse 72% 62% at 50% 50%, #000 30%, rgba(0, 0, 0, 0.68) 62%, rgba(0, 0, 0, 0) 94%);
+    mask-image: radial-gradient(ellipse 72% 62% at 50% 50%, #000 30%, rgba(0, 0, 0, 0.68) 62%, rgba(0, 0, 0, 0) 94%);
+  }
+}
+
+/* Gentle atmospheric breathing for the internal crimson/ember refraction pools */
+@keyframes pulse-breath {
+  0%, 100% {
+    opacity: 0.68;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.96;
+    transform: translate(-50%, -50%) scale(1.07);
+  }
+}
+
+@keyframes ember-drift {
+  0%, 100% {
+    opacity: 0.42;
+    transform: translate(-44%, -54%) scale(0.95);
+  }
+  50% {
+    opacity: 0.78;
+    transform: translate(-52%, -46%) scale(1.1);
+  }
+}
+
+@keyframes sheen-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.16;
+  }
+  70% {
+    opacity: 0.1;
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes scroll-thread {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-breath {
+  animation: pulse-breath 11s ease-in-out infinite;
+}
+
+.animate-ember-drift {
+  animation: ember-drift 15s ease-in-out infinite;
+}
+
+.animate-sheen-sweep {
+  animation: sheen-sweep 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-scroll-thread {
+  animation: scroll-thread 2.6s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* Honor reduced motion preference cleanly */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-pulse-breath,
+  .animate-ember-drift,
+  .animate-sheen-sweep,
+  .animate-scroll-thread {
+    animation: none !important;
+  }
+}
+
+/* Refined focus visibility for keyboard navigation */
+:focus-visible {
+  outline: 1px solid rgba(214, 91, 53, 0.75);
+  outline-offset: 4px;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(142, 23, 39, 0.55);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(197, 30, 39, 0.8);
+}
